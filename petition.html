@@ -458,7 +458,7 @@
           <div class="thanks" id="petitionThanks" hidden tabindex="-1">
             <span class="thanks-mark" aria-hidden="true">&#10003;</span>
             <h2>Thank you, <span id="thanksName">neighbor</span>.</h2>
-            <p>Your message is on its way to the Mayor, the City Council, the State House delegation, and DCAMM. Officials who reply will write back to the email address you provided.</p>
+            <p id="thanksNote">Your message is on its way to the Mayor, the City Council, the State House delegation, and DCAMM. Officials who reply will write back to the email address you provided.</p>
             <p>One more step: ask a neighbor to add their name, too.</p>
             <div class="buttons">
               <button class="button red" type="button" id="shareButton">Share this petition</button>
@@ -604,6 +604,21 @@
       }
       window.__petitionShowThanks = showThanks;
 
+      // Fallback while server delivery is not yet configured: open the signer's
+      // email app with every official addressed and the message pre-filled.
+      const FALLBACK_TO = ['dsarno@springfieldcityhall.com','twhitfield@springfieldcityhall.com','jdelgado@springfieldcityhall.com','jhurst@springfieldcityhall.com','kwalsh@springfieldcityhall.com','bsantaniello@springfieldcityhall.com','mariaperezcitycouncil@gmail.com','mfenton@springfieldcityhall.com','melvinspeaks@msn.com','malomiajane@yahoo.com','lclick-bruce@springfieldcityhall.com','vdavila@springfieldcityhall.com','gmartin@springfieldcityhall.com','zaida.govan@yahoo.com','Orlando.Ramos@mahouse.gov','Carlos.Gonzalez@mahouse.gov','Bud.Williams@mahouse.gov','Angelo.Puppolo@mahouse.gov','Adam.Gomez@masenate.gov','Jacob.Oliveira@masenate.gov','srjc.dcamm@mass.gov'];
+      const FALLBACK_MSG = "I support moving forward with the Liberty Junction courthouse deal for Hampden County. A Hampden County judge already reviewed and rejected the losing bidders' request to halt this project, finding no legal or logical support for their central claim. State officials say this proposal saves taxpayers $400 million or more. Every month of additional litigation risks that savings and delays a courthouse that court employees, litigants, and residents need now. I ask you to uphold the procurement decision, oppose further delay tactics from the unsuccessful bidders, and move forward with construction.";
+      function sendViaEmailApp(d) {
+        const sig = [d.firstName + ' ' + d.lastName, [d.city, d.zip].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+        const href = 'mailto:' + FALLBACK_TO.join(',') +
+          '?subject=' + encodeURIComponent('Build the new Springfield courthouse. Stop the delay.') +
+          '&body=' + encodeURIComponent(FALLBACK_MSG + '\n\n' + sig);
+        window.location.href = href;
+        const note = document.getElementById('thanksNote');
+        if (note) note.textContent = 'Your email app should now be open with your message addressed to all 21 officials. Press send there to deliver it.';
+        showThanks(d.firstName);
+      }
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         errorBox.style.display = 'none';
@@ -634,11 +649,13 @@
           const out = await res.json().catch(() => ({}));
           if (res.ok && out.ok) {
             showThanks(data.firstName);
+          } else if (res.status === 503 || res.status === 404) {
+            sendViaEmailApp(data);
           } else {
             showError(out.error || 'Something went wrong sending your signature. Please try again in a few minutes.');
           }
         } catch (err) {
-          showError('We could not reach the server. Please check your connection and try again.');
+          sendViaEmailApp(data);
         } finally {
           submit.disabled = false;
           submit.textContent = 'Sign and send';
