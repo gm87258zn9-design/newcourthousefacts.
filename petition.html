@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign the petition: one signature sends a message to Springfield's Mayor, all 13 City Councilors, the State House delegation, and DCAMM asking them to uphold the ruling and build the new Hampden County Courthouse.">
+  <title>Sign the petition: Build the courthouse | Finish the Hampden County Courthouse</title>
+  <style>
+    :root {
+      --ink: #12212b;
+      --navy: #082d49;
+      --navy2: #0e456d;
+      --blue: #1d6fa5;
+      --gold: #efb545;
+      --cream: #f6f3ed;
+      --paper: #ffffff;
+      --mist: #eaf0f2;
+      --muted: #53646e;
+      --line: #d5dfe3;
+      --red: #a93833;
+      --green: #1c714f;
+      --max: 1180px;
+      --shadow: 0 14px 40px rgba(12, 40, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: Arial, Helvetica, sans-serif; line-height: 1.58; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--gold); color: var(--navy); padding: 10px 14px; font-weight: 800; }
+    .skip:focus { left: 10px; top: 10px; }
+
+    .utility { background: #061c2d; color: #d6e0e5; font-size: .79rem; }
+    .utility .wrap { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .utility a { color: var(--gold); font-weight: 800; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 250px; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; background: var(--navy); color: var(--gold); border: 2px solid var(--gold); font-family: Georgia, serif; font-size: 1.45rem; font-weight: 900; }
+    .brand-text { color: var(--navy); font-size: .86rem; font-weight: 900; line-height: 1.06; letter-spacing: .045em; text-transform: uppercase; }
+    .brand-text span { display: block; color: var(--red); font-size: .67rem; letter-spacing: .12em; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--navy); font-size: .87rem; font-weight: 800; }
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1180px) and (min-width: 921px) { .nav-links { gap: 14px; font-size: .8rem; } .brand { min-width: 0; } .brand-text { font-size: .78rem; } }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-cta { padding: 10px 13px; background: var(--red); color: #fff !important; text-transform: uppercase; font-size: .76rem; letter-spacing: .05em; }
+    .menu-button { display: none; border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 9px 11px; font-weight: 800; cursor: pointer; }
+
+    main { min-height: 70vh; }
+    .page { display: none; }
+    .page.active { display: block; animation: fade .25s ease; }
+    @keyframes fade { from { opacity: .25; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { color: #fff; background: #051f32; padding: 92px 0 92px; overflow: hidden; position: relative; }
+    .hero::after { content: ""; position: absolute; right: -170px; bottom: -185px; width: 590px; height: 590px; border: 85px solid rgba(239,181,69,.12); border-radius: 50%; z-index: 1; }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(4,16,28,.84) 0%, rgba(4,16,28,.62) 46%, rgba(4,16,28,.24) 100%), linear-gradient(to top, rgba(4,16,28,.88) 0%, rgba(4,16,28,.45) 45%, rgba(4,16,28,.3) 100%); z-index: 0; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 55px; }
+    .stats-band { background: var(--navy); color: #fff; padding: 52px 0 58px; }
+    .ad-band { background: #05121d; padding: 56px 0; }
+    .ad-video { display: block; width: 100%; max-width: 1080px; margin: 0 auto; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    @media (max-width: 620px) { .ad-band { padding: 0; } .ad-band .wrap { padding: 0; width: 100%; } }
+    .stats-lede { margin: 0 0 36px; max-width: 26ch; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.75rem, 3.5vw, 2.85rem); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; color: #fff; }
+    .stats-lede strong { color: var(--gold); font-weight: 700; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .kpi { padding: 4px 0 4px 20px; border-left: 5px solid var(--gold); }
+    .kpi strong { display: block; font-size: clamp(2.1rem, 3.7vw, 2.9rem); color: var(--gold); font-weight: 900; line-height: 1; }
+    .kpi span { display: block; margin-top: 11px; color: #dbe7ed; font-size: .93rem; font-weight: 600; line-height: 1.52; }
+    .kpi a { color: var(--gold); }
+    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+    .eyebrow { display: inline-block; margin-bottom: 16px; color: var(--gold); font-size: .78rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 4.3vw, 4rem); text-shadow: 0 3px 22px rgba(0,0,0,.7); }
+    .hero .eyebrow { text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.06; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -.04em; }
+    h1 { max-width: 880px; font-size: clamp(3.05rem, 6.6vw, 6.3rem); }
+    h2 { font-size: clamp(2.2rem, 4.1vw, 4rem); color: var(--navy); }
+    h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; color: var(--navy); }
+    .hero-copy { max-width: 740px; margin: 27px 0 31px; color: #e7f1f6; font-size: clamp(1.1rem, 1.8vw, 1.31rem); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 48px; padding: 13px 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; font-size: .83rem; font-weight: 900; letter-spacing: .045em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--gold); color: var(--navy); }
+    .secondary { border-color: rgba(255,255,255,.68); color: #fff; }
+    .outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+    .red { background: var(--red); color: #fff; }
+    .hero-stat { padding: 26px; background: rgba(6,22,38,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-left: 5px solid var(--gold); box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+    .hero-stat strong { display: block; font-size: 2.7rem; color: var(--gold); line-height: 1; }
+    .hero-stat span { display: block; margin-top: 8px; color: #d4e2e9; font-size: .92rem; font-weight: 700; }
+
+    .ticker { color: var(--navy); background: var(--gold); text-align: center; padding: 23px 18px; font-size: clamp(1.15rem, 2.3vw, 1.64rem); font-weight: 900; line-height: 1.25; }
+    section { padding: 78px 0; }
+    section.page { padding: 0; }
+    section:not([class]) + section:not([class]) { padding-top: 0; }
+    section:not([class]) + section.delay-section { padding-top: 0; }
+    .section-head { max-width: 800px; margin-bottom: 37px; }
+    .section-head p { margin: 17px 0 0; color: var(--muted); font-size: 1.1rem; }
+    .section-head .eyebrow { color: var(--red); }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .card { padding: 29px; background: var(--paper); border-top: 5px solid var(--navy2); box-shadow: var(--shadow); }
+    .card h3 { margin-bottom: 13px; }
+    .card p { color: var(--muted); margin: 0; }
+    .card .num { display: block; margin-bottom: 18px; color: var(--gold); font-size: 2rem; font-weight: 900; line-height: 1; }
+    .study-feature { display: block; margin-bottom: 24px; padding: 30px 32px; background: var(--navy); color: #fff; border-top: 5px solid var(--gold); box-shadow: var(--shadow); text-decoration: none; transition: transform .18s ease; }
+    .study-feature:hover, .study-feature:focus-visible { transform: translateY(-3px); }
+    .study-feature .news-outlet { color: var(--gold); }
+    .news-section .study-feature h3 { color: #fff; font-size: clamp(1.45rem, 2.4vw, 1.95rem); max-width: 44ch; }
+    .study-head p { margin: 0 0 22px; max-width: 760px; color: #d4e0e7; line-height: 1.6; }
+    .study-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .study-stats div { padding: 16px 16px 18px; background: rgba(255,255,255,.07); border-left: 3px solid var(--gold); }
+    .study-stats strong { display: block; margin-bottom: 6px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.1; color: var(--gold); }
+    .study-stats span { display: block; color: #e8eef2; font-size: .88rem; line-height: 1.45; }
+    .study-note { margin: 20px 0 14px; max-width: 860px; color: #b9cad4; font-size: .92rem; line-height: 1.6; }
+    .study-feature .news-link { color: #fff; }
+    @media (max-width: 1100px) { .study-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .study-stats div:last-child { grid-column: span 2; } }
+    @media (max-width: 620px) { .study-feature { padding: 24px 20px; } .study-stats { grid-template-columns: 1fr 1fr; gap: 12px; } .study-stats div:last-child { grid-column: 1 / -1; } }
+    .news-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+    .news-feature { background: var(--paper); box-shadow: var(--shadow); border-top: 5px solid var(--red); }
+    .news-embed { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .news-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .news-body { padding: 22px 26px 26px; }
+    .news-list { display: grid; gap: 20px; }
+    .news-card { display: block; padding: 24px 26px; background: var(--paper); box-shadow: var(--shadow); border-top: 5px solid var(--navy2); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+    .news-card:hover, .news-card:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(8,45,73,.16); }
+    .news-outlet { display: block; margin-bottom: 8px; color: var(--red); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .news-section h3 { margin: 0 0 10px; font-size: 1.3rem; line-height: 1.25; }
+    .news-card p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+    .news-link { color: var(--navy2); font-weight: 800; text-decoration: none; }
+    .news-link::after { content: " \2192"; color: var(--gold); }
+    @media (max-width: 920px) { .news-grid { grid-template-columns: 1fr; } }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .note { padding: 34px; background: var(--mist); border-left: 6px solid var(--gold); }
+    .note p { margin: 0; font-size: 1.17rem; color: var(--navy); }
+    .note strong { color: var(--red); }
+    .delay-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: start; }
+    .delay-top .section-head { margin-bottom: 0; }
+    .delay-top .note { margin-top: 38px; }
+    .harm-title { margin: 64px 0 10px; font-size: clamp(1.7rem, 2.6vw, 2.2rem); color: var(--navy); }
+    .harm-lede { margin: 0 0 28px; max-width: 760px; color: var(--muted); font-size: 1.1rem; }
+    .harm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .harm-card { display: flex; flex-direction: column; padding: 26px 28px; background: var(--paper); border-top: 5px solid var(--red); box-shadow: var(--shadow); }
+    .harm-stat { display: block; margin-bottom: 10px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.1; color: var(--red); letter-spacing: -.02em; }
+    .harm-card p { margin: 0 0 14px; color: var(--ink); line-height: 1.6; }
+    .harm-src { margin-top: auto; font-size: .82rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .harm-src a { color: var(--navy2); }
+    .harm-caveat { margin: 26px 0 0; max-width: 860px; color: var(--muted); font-size: .93rem; font-style: italic; }
+    .harm-close { margin: 30px 0 0; padding: 22px 28px; background: var(--navy); color: #fff; border-left: 6px solid var(--gold); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.2rem, 1.9vw, 1.5rem); font-weight: 700; line-height: 1.35; }
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .quote-card { padding: 28px; background: var(--paper); border-left: 5px solid var(--gold); box-shadow: var(--shadow); }
+    .quote-card .quote-text { margin: 0 0 14px; font-size: 1.05rem; color: var(--navy); font-style: italic; }
+    .quote-card .quote-attr { margin: 0; font-weight: 900; color: var(--navy2); font-size: .92rem; }
+    .placeholder-note { padding: 20px 26px; background: var(--mist); border: 1px dashed var(--muted); color: var(--muted); font-size: .95rem; }
+
+    .dark { background: var(--navy); color: #fff; }
+    .dark h2, .dark h3 { color: #fff; }
+    .dark .section-head p { color: #c8d9e3; }
+    .dark .section-head .eyebrow { color: var(--gold); }
+    .table-wrap { overflow-x: auto; background: #fff; }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; color: var(--ink); }
+    th, td { padding: 20px 22px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: #fff; background: var(--navy2); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    td:first-child { width: 35%; color: var(--navy); font-weight: 900; }
+
+    .timeline { position: relative; margin: 0; padding: 0; list-style: none; }
+    .timeline::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 13px; width: 2px; background: var(--line); }
+    .timeline li { position: relative; padding: 0 0 30px 49px; max-width: 900px; }
+    .timeline li::before { content: ""; position: absolute; z-index: 1; left: 5px; top: 6px; width: 14px; height: 14px; background: var(--gold); border: 3px solid var(--navy); border-radius: 50%; }
+    .timeline .date { color: var(--red); font-size: .79rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .timeline h3 { margin: 4px 0 9px; font-size: 1.4rem; }
+    .timeline p { margin: 0; color: var(--muted); }
+
+    .questions { counter-reset: question; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .question { position: relative; min-height: 244px; padding: 72px 27px 27px; background: var(--paper); border: 1px solid var(--line); }
+    .question::before { counter-increment: question; content: "0" counter(question); position: absolute; top: 23px; left: 26px; color: var(--gold); font-size: 1.65rem; font-weight: 900; line-height: 1; }
+    .question h3 { margin-bottom: 11px; font-size: 1.23rem; }
+    .question p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .report { background: #fff; border: 1px solid var(--line); padding: 27px; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; }
+    .report .tag { color: var(--red); font-size: .72rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .report h3 { margin: 14px 0; }
+    .report p { margin: 0 0 22px; color: var(--muted); font-size: .93rem; }
+    .report a { color: var(--navy2); font-weight: 900; font-size: .84rem; text-transform: uppercase; letter-spacing: .04em; }
+    .event-band { background: var(--gold); color: var(--navy); padding: 48px 0; }
+    .event-band-grid { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+    .event-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 132px; height: 132px; background: var(--navy); color: #fff; text-transform: uppercase; font-weight: 900; letter-spacing: .08em; font-size: .78rem; }
+    .event-date strong { font-family: Georgia, 'Times New Roman', serif; font-size: 3.4rem; line-height: 1; letter-spacing: -.02em; color: var(--gold); }
+    .event-band .eyebrow { color: var(--navy); }
+    .event-band h2 { margin: 6px 0 10px; color: var(--navy); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.15; }
+    .event-band p { margin: 0 0 20px; max-width: 760px; color: var(--ink); font-size: 1.04rem; line-height: 1.6; }
+    .event-band .buttons { margin: 0; }
+    .event-band .button.primary { background: var(--navy); color: #fff; }
+    .button.outline-light { background: transparent; color: var(--navy); border-color: var(--navy); }
+    .event-section { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .event-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .event-body p { margin: 0 0 16px; color: var(--ink); font-size: 1.04rem; line-height: 1.7; }
+    .event-body .event-pull { padding: 4px 0 4px 20px; border-left: 4px solid var(--gold); color: var(--navy); font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-style: italic; }
+    .event-body .event-tagline { margin-top: 22px; color: var(--red); font-weight: 900; }
+    .event-card { padding: 28px; background: var(--navy); color: #fff; border-top: 5px solid var(--gold); }
+    .event-card h3 { margin: 0 0 16px; color: #fff; font-size: 1.35rem; }
+    .event-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
+    .event-card dt { color: var(--gold); font-size: .76rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; padding-top: 3px; }
+    .event-card dd { margin: 0; line-height: 1.5; }
+    .event-card-buttons { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .event-card .button.outline { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
+    .event-quotes { margin-top: 40px; }
+    .media-card p { margin: 0 0 12px; color: var(--ink); line-height: 1.55; }
+    .media-card .quote-attr { margin-bottom: 10px; text-transform: uppercase; letter-spacing: .07em; font-size: .8rem; color: var(--red); }
+    .media-card a { color: var(--navy2); font-weight: 700; }
+    @media (max-width: 920px) { .event-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .event-band-grid { grid-template-columns: 1fr; gap: 20px; } .event-date { flex-direction: row; gap: 10px; width: auto; height: auto; padding: 10px 16px; justify-self: start; } .event-date strong { font-size: 2rem; } .event-card dl { grid-template-columns: 1fr; gap: 2px; } .event-card dd { margin-bottom: 10px; } }
+    .issue-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .issue-list li { border-bottom: 1px solid var(--line); }
+    .issue-list a { display: grid; grid-template-columns: 140px 1fr auto; gap: 20px; align-items: baseline; padding: 18px 4px; color: var(--ink); text-decoration: none; transition: background .18s ease; }
+    .issue-list a:hover, .issue-list a:focus-visible { background: var(--paper); }
+    .issue-date { color: var(--red); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .issue-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.18rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .issue-go { color: var(--navy2); font-size: .8rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+    .issue-go::after { content: " \2192"; color: var(--gold); }
+    .mold-section { background: var(--mist); }
+    .spore-table-wrap { margin-top: 34px; padding: 28px 30px; background: var(--paper); box-shadow: var(--shadow); }
+    .spore-table-wrap h3 { margin: 0 0 16px; font-size: 1.3rem; }
+    .spore-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: .95rem; }
+    .spore-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--navy); color: var(--navy); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+    .spore-table th:last-child, .spore-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .spore-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .spore-table td:first-child { width: auto; color: var(--ink); font-weight: 400; }
+    .spore-table th { background: none; }
+    .spore-table tr.hot td { background: #fbeceb; color: var(--red); font-weight: 800; }
+    .spore-note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+    .spore-note a { color: var(--navy2); font-weight: 800; }
+    @media (max-width: 620px) { .issue-list a { grid-template-columns: 1fr auto; gap: 4px 14px; } .issue-date { grid-column: 1 / -1; } .spore-table-wrap { padding: 22px 18px; } }
+
+    .faq { display: grid; gap: 10px; }
+    .faq details { background: #fff; border: 1px solid var(--line); }
+    .faq summary { padding: 20px 50px 20px 21px; cursor: pointer; color: var(--navy); font-weight: 900; position: relative; list-style: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 20px; top: 12px; color: var(--red); font-size: 1.8rem; font-weight: 400; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq .answer { padding: 0 21px 20px; color: var(--muted); }
+    .faq .answer p { margin: 0; }
+
+    .action-section { background: var(--red); color: #fff; }
+    .action-section h2 { color: #fff; }
+    .action-section .section-head p { color: #ffe9e7; }
+    .action-section .eyebrow { color: var(--gold); }
+    .action-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 47px; align-items: start; }
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li { position: relative; padding: 14px 0 14px 31px; border-bottom: 1px solid rgba(255,255,255,.23); }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
+    .form-box { padding: 30px; color: var(--ink); background: #fff; }
+    .form-box h3 { margin-bottom: 12px; }
+    .form-box p { margin: 0 0 19px; color: var(--muted); }
+    .send-box h3 { font-size: 1.55rem; }
+    .send-list { display: grid; gap: 10px; }
+    .send-btn { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; background: var(--navy); color: #fff; text-decoration: none; border-left: 5px solid var(--gold); transition: background .18s ease, transform .18s ease; }
+    .send-btn span { font-weight: 800; line-height: 1.3; }
+    .send-btn small { flex-shrink: 0; color: #c8d9e3; font-size: .78rem; font-weight: 700; letter-spacing: .03em; }
+    .send-btn::after { content: "\2192"; color: var(--gold); font-weight: 900; }
+    .send-btn:hover, .send-btn:focus-visible { background: var(--navy2); transform: translateX(3px); }
+    .send-box .send-note { margin: 18px 0 0; font-size: .9rem; }
+    .send-box .send-note a { color: var(--navy2); font-weight: 800; }
+    .dir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .dir-card { padding: 28px 30px; background: var(--paper); border-top: 5px solid var(--navy2); box-shadow: var(--shadow); }
+    .dir-card-wide { grid-column: 1 / -1; }
+    .dir-card h3 { margin: 0 0 14px; font-size: 1.35rem; }
+    .dir-card .dir-sub { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .c-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .c-list li { display: flex; flex-direction: column; gap: 2px; }
+    .c-list-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; row-gap: 18px; margin-top: 16px; }
+    .c-name { font-weight: 800; color: var(--navy); }
+    .c-role { color: var(--muted); font-size: .88rem; }
+    .c-email { color: var(--blue); font-size: .92rem; font-weight: 700; overflow-wrap: anywhere; text-decoration: none; }
+    .c-email:hover { text-decoration: underline; }
+    .c-phone { color: var(--navy2); font-size: .92rem; font-weight: 700; text-decoration: none; }
+    .c-muted { color: var(--muted); font-size: .9rem; margin: 0; }
+    .c-muted a { color: var(--navy2); font-weight: 700; }
+    .dir-tip { margin-top: 20px; }
+    .dir-source { margin: 22px 0 0; color: var(--muted); font-size: .84rem; }
+    .dir-source a { color: var(--navy2); }
+    label { display: block; margin: 11px 0 5px; color: var(--navy); font-size: .82rem; font-weight: 900; }
+    input, textarea, select { width: 100%; border: 1px solid #cbd6da; background: #fff; color: var(--ink); padding: 12px; min-height: 47px; }
+    textarea { min-height: 125px; resize: vertical; }
+    .form-message { display: none; margin-top: 14px; padding: 12px; color: #0f573a; background: #e4f5ec; font-weight: 700; font-size: .91rem; }
+
+    .page-hero { padding: 72px 0 61px; color: #fff; background: linear-gradient(120deg, #092f4b, #155a87); }
+    .page-hero h1 { max-width: 800px; font-size: clamp(2.8rem, 6vw, 5.2rem); }
+    .page-hero p { max-width: 740px; margin: 22px 0 0; color: #e2edf3; font-size: 1.18rem; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 50px; align-items: start; }
+    .sidebox { padding: 26px; background: var(--mist); border-top: 5px solid var(--gold); }
+    .sidebox h3 { margin-bottom: 12px; }
+    .sidebox p { color: var(--muted); font-size: .94rem; }
+    .sidebox ul { padding-left: 18px; color: var(--muted); font-size: .93rem; }
+    .prose h2 { margin: 0 0 14px; font-size: 2.25rem; }
+    .prose h3 { margin: 31px 0 10px; }
+    .prose p { color: var(--muted); margin: 0 0 18px; }
+    .prose ul { margin: 0 0 22px; color: var(--muted); padding-left: 20px; }
+    .prose li { margin-bottom: 7px; }
+    .callout { margin: 30px 0; padding: 27px; background: #fff8df; border-left: 5px solid var(--gold); color: var(--navy); font-weight: 700; }
+
+    .disclaimer { background: #fff7df; border-top: 1px solid #edd89b; border-bottom: 1px solid #edd89b; padding: 18px 0; }
+    .disclaimer p { margin: 0; color: #5d4b18; font-size: .86rem; }
+    footer { padding: 38px 0; color: #c3d0d7; background: #061c2d; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 35px; }
+    footer h3 { color: #fff; font-family: Arial, sans-serif; font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+    footer p, footer li { color: #b6c7d0; font-size: .86rem; }
+    footer p { margin: 0; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin: 7px 0; }
+    footer a:hover { color: var(--gold); }
+    .copyright { margin-top: 31px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.14); font-size: .76rem; color: #91a7b2; }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 14px 20px 22px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; }
+      .nav-cta { text-align: center; margin-top: 9px; }
+      .menu-button { display: block; }
+      .hero-grid, .action-grid, .content-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 24px; }
+      .stats-band { padding: 40px 0 44px; }
+      .hero-stat { max-width: 390px; }
+      .cards, .questions { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .utility .wrap { padding: 7px 0; display: block; }
+      .utility span { display: block; margin-bottom: 3px; }
+      .brand { min-width: 0; }
+      .brand-text { font-size: .75rem; }
+      .hero { padding: 75px 0 70px; }
+      section { padding: 58px 0; }
+      .cards, .questions, .split, .footer-grid, .quote-grid { grid-template-columns: 1fr; }
+      .dir-grid { grid-template-columns: 1fr; }
+      .c-list-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .delay-top, .harm-grid { grid-template-columns: 1fr; gap: 20px; }
+      .delay-top .note { margin-top: 0; }
+      .harm-title { margin-top: 48px; }
+      .card, .question, .report { padding: 25px; }
+      .page-hero { padding: 58px 0 49px; }
+    }
+    @media (max-width: 620px) { .dir-grid .c-list-cols { grid-template-columns: 1fr; } .send-btn small { display: none; } .dir-card { padding: 24px 22px; } }
+
+    /* Petition page */
+    .petition-hero { padding: 64px 0 74px; }
+    .petition-hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.06; }
+    .petition-lede { margin: 18px 0 26px; color: #ffe9e7; font-size: 1.14rem; max-width: 640px; }
+    .petition-message { background: rgba(255,255,255,.11); padding: 27px; border-left: 5px solid var(--gold); color: #fff; }
+    .petition-message .msg-label { display: block; margin-bottom: 10px; color: var(--gold); font-size: .78rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .petition-message h2 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; }
+    .petition-message p { margin: 0 0 12px; }
+    .petition-message p:last-child { margin-bottom: 0; }
+    .petition-recipients { margin: 18px 0 0; color: #ffe9e7; font-size: .95rem; }
+    .petition-recipients a { color: #fff; font-weight: 800; text-decoration: underline; }
+    .sign-box h2 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.15; color: var(--navy); }
+    .sign-box .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .sign-box .opt { color: var(--muted); font-weight: 700; }
+    .sign-box .check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; color: var(--ink); font-size: .9rem; font-weight: 400; line-height: 1.45; cursor: pointer; }
+    .sign-box .check input { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; padding: 0; flex-shrink: 0; accent-color: var(--red); }
+    .sign-box .disclose { margin: 14px 0 0; font-size: .82rem; line-height: 1.5; }
+    .sign-box button[type=submit] { width: 100%; margin-top: 16px; border: 0; font-size: .95rem; }
+    .sign-box button[disabled] { opacity: .7; cursor: wait; transform: none; }
+    .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-error { display: none; margin-top: 14px; padding: 12px; color: #7d1f1b; background: #fbe7e5; border-left: 4px solid var(--red); font-weight: 700; font-size: .91rem; }
+    .field-error { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+    .thanks { text-align: left; }
+    .thanks .thanks-mark { display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; margin-bottom: 16px; background: var(--green); color: #fff; font-size: 1.7rem; font-weight: 900; border-radius: 50%; }
+    .thanks h2 { margin: 0 0 10px; }
+    .thanks .buttons { margin-top: 20px; }
+    .thanks .button.outline { color: var(--navy); border-color: var(--navy); background: transparent; }
+    @media (max-width: 620px) { .petition-hero { padding: 44px 0 54px; } .sign-box { padding: 24px 20px; } .sign-box .form-row { grid-template-columns: 1fr; } .petition-message { padding: 22px 20px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="utility">
+    <div class="wrap">
+      <span>Public-information site supporting the new Hampden County Courthouse (the Springfield Regional Justice Center) project.</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="wrap nav" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Finish the Hampden County Courthouse home">
+        <span class="brand-mark">&#10003;</span>
+        <span class="brand-text">Finish the Hampden<br>County Courthouse<span>Hampden County, Massachusetts</span></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#the-deal">The Deal</a>
+        <a href="/#documents">Documents</a>
+        <a href="/#about">About</a>
+        <a href="/#support">Support</a>
+        <a href="/#newsletter">Newsletter</a>
+        <a href="/#mold-reports">Mold Reports</a>
+        <a class="nav-cta active" href="/petition" aria-current="page">Take action</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="action-section petition-hero" aria-labelledby="petition-title">
+      <div class="wrap action-grid">
+        <div>
+          <span class="eyebrow">Petition</span>
+          <h1 id="petition-title">Build the courthouse. Stop the delay.</h1>
+          <p class="petition-lede">Add your name to the message below. One signature sends it to Springfield's Mayor, all 13 City Councilors, the State House delegation, and the state's courthouse project team.</p>
+          <div class="petition-message" id="petitionMessage">
+            <span class="msg-label">Your message</span>
+            <h2>Uphold the ruling, and build the courthouse.</h2>
+            <p>&ldquo;I support moving forward with the Liberty Junction courthouse deal for Hampden County. A Hampden County judge already reviewed and rejected the losing bidders&rsquo; request to halt this project, finding no legal or logical support for their central claim. State officials say this proposal saves taxpayers $400 million or more. Every month of additional litigation risks that savings and delays a courthouse that court employees, litigants, and residents need now. I ask you to uphold the procurement decision, oppose further delay tactics from the unsuccessful bidders, and move forward with construction.&rdquo;</p>
+          </div>
+          <p class="petition-recipients">Sent to 21 officials. <a href="#contact-officials">See who receives it</a>.</p>
+        </div>
+        <aside class="form-box sign-box" aria-live="polite">
+          <div id="signArea">
+            <h2>Sign the petition</h2>
+            <p>Your name, town, and ZIP code are added to the message so officials know it comes from a real constituent.</p>
+            <form id="petitionForm" novalidate>
+              <div class="form-row">
+                <div>
+                  <label for="pFirst">First name</label>
+                  <input id="pFirst" name="firstName" type="text" autocomplete="given-name" maxlength="60" required>
+                </div>
+                <div>
+                  <label for="pLast">Last name</label>
+                  <input id="pLast" name="lastName" type="text" autocomplete="family-name" maxlength="60" required>
+                </div>
+              </div>
+              <label for="pEmail">Email address</label>
+              <input id="pEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
+              <div class="form-row">
+                <div>
+                  <label for="pZip">ZIP code</label>
+                  <input id="pZip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" pattern="\d{5}(-\d{4})?" placeholder="01103" required>
+                </div>
+                <div>
+                  <label for="pTown">City/town <span class="opt">(optional)</span></label>
+                  <input id="pTown" name="town" type="text" autocomplete="address-level2" maxlength="80" placeholder="Springfield">
+                </div>
+              </div>
+              <label for="pPhone">Phone <span class="opt">(optional)</span></label>
+              <input id="pPhone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="(413) 555-0123">
+              <div class="hp" aria-hidden="true">
+                <label for="pWebsite">Leave this field empty</label>
+                <input id="pWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="check" for="pUpdates"><input id="pUpdates" name="updates" type="checkbox" value="yes"> <span>Send me occasional updates about the courthouse project and this campaign. Unsubscribe anytime.</span></label>
+              <button class="button red" type="submit" id="petitionSubmit">Sign and send</button>
+              <p class="disclose">By signing, you agree that your name, email, town, and ZIP code will be included in an email sent to the officials listed on this page, with replies directed to your email address. Your phone number is not shared with officials.</p>
+              <div class="form-error" id="petitionError" role="alert"></div>
+            </form>
+          </div>
+          <div class="thanks" id="petitionThanks" hidden tabindex="-1">
+            <span class="thanks-mark" aria-hidden="true">&#10003;</span>
+            <h2>Thank you, <span id="thanksName">neighbor</span>.</h2>
+            <p>Your message is on its way to the Mayor, the City Council, the State House delegation, and DCAMM. Officials who reply will write back to the email address you provided.</p>
+            <p>One more step: ask a neighbor to add their name, too.</p>
+            <div class="buttons">
+              <button class="button red" type="button" id="shareButton">Share this petition</button>
+              <a class="button outline" href="/#the-deal">See the facts</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="directory-section" id="contact-officials">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Who receives your signature</span>
+          <h2>The people who can keep this project moving.</h2>
+          <p>Your signed message goes to every official below who publishes an email address. Each address is published by the official's own office. You can also reach out directly in your own words.</p>
+        </div>
+        <div class="dir-grid">
+          <div class="dir-card">
+            <h3>Mayor of Springfield</h3>
+            <ul class="c-list">
+              <li><span class="c-name">Mayor Domenic J. Sarno</span><span class="c-role">Office of the Mayor, 36 Court Street</span><a class="c-email" href="mailto:dsarno@springfieldcityhall.com">dsarno@springfieldcityhall.com</a><a class="c-phone" href="tel:+14137876100">(413) 787-6100</a></li>
+            </ul>
+            <h3 class="dir-sub">District Attorney</h3>
+            <ul class="c-list">
+              <li><span class="c-name">DA Anthony D. Gulluni</span><span class="c-role">Hampden District Attorney's Office, 1500 Main Street</span><span class="c-muted">No public email</span><a class="c-phone" href="tel:+14137471000">(413) 747-1000</a></li>
+            </ul>
+            <h3 class="dir-sub">The courthouse project</h3>
+            <ul class="c-list">
+              <li><span class="c-name">DCAMM Office of Leasing</span><span class="c-role">Springfield Regional Justice Center</span><a class="c-email" href="mailto:srjc.dcamm@mass.gov">srjc.dcamm@mass.gov</a></li>
+            </ul>
+          </div>
+          <div class="dir-card">
+            <h3>State Representatives</h3>
+            <ul class="c-list">
+            <li><span class="c-name">Rep. Orlando Ramos</span><span class="c-role">9th Hampden</span><a class="c-email" href="mailto:Orlando.Ramos@mahouse.gov">Orlando.Ramos@mahouse.gov</a></li>
+            <li><span class="c-name">Rep. Carlos González</span><span class="c-role">10th Hampden</span><a class="c-email" href="mailto:Carlos.Gonzalez@mahouse.gov">Carlos.Gonzalez@mahouse.gov</a></li>
+            <li><span class="c-name">Rep. Bud L. Williams</span><span class="c-role">11th Hampden</span><a class="c-email" href="mailto:Bud.Williams@mahouse.gov">Bud.Williams@mahouse.gov</a></li>
+            <li><span class="c-name">Rep. Angelo J. Puppolo, Jr.</span><span class="c-role">12th Hampden</span><a class="c-email" href="mailto:Angelo.Puppolo@mahouse.gov">Angelo.Puppolo@mahouse.gov</a></li>
+            </ul>
+            <h3 class="dir-sub">State Senators</h3>
+            <ul class="c-list">
+            <li><span class="c-name">Sen. Adam Gómez</span><span class="c-role">Hampden District</span><a class="c-email" href="mailto:Adam.Gomez@masenate.gov">Adam.Gomez@masenate.gov</a></li>
+            <li><span class="c-name">Sen. Jacob R. Oliveira</span><span class="c-role">Hampden, Hampshire &amp; Worcester</span><a class="c-email" href="mailto:Jacob.Oliveira@masenate.gov">Jacob.Oliveira@masenate.gov</a></li>
+            </ul>
+            <p class="c-muted dir-tip">Not sure which district you're in? <a href="https://malegislature.gov/Search/FindMyLegislator" target="_blank" rel="noopener noreferrer">Find your legislator</a>.</p>
+          </div>
+          <div class="dir-card dir-card-wide">
+            <h3>Springfield City Council</h3>
+            <p class="c-muted">Council office: 36 Court Street, Room 200 · <a href="tel:+14137876170">(413) 787-6170</a></p>
+            <ul class="c-list c-list-cols">
+            <li><span class="c-name">Tracye Whitfield</span><span class="c-role">At-Large, Council President</span><a class="c-email" href="mailto:twhitfield@springfieldcityhall.com">twhitfield@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Jose M. Delgado</span><span class="c-role">At-Large, Vice President</span><a class="c-email" href="mailto:jdelgado@springfieldcityhall.com">jdelgado@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Justin J. Hurst</span><span class="c-role">At-Large</span><a class="c-email" href="mailto:jhurst@springfieldcityhall.com">jhurst@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Kateri B. Walsh</span><span class="c-role">At-Large</span><a class="c-email" href="mailto:kwalsh@springfieldcityhall.com">kwalsh@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Brian Santaniello</span><span class="c-role">At-Large</span><a class="c-email" href="mailto:bsantaniello@springfieldcityhall.com">bsantaniello@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Maria E. Perez</span><span class="c-role">Ward 1</span><a class="c-email" href="mailto:mariaperezcitycouncil@gmail.com">mariaperezcitycouncil@gmail.com</a></li>
+            <li><span class="c-name">Michael A. Fenton</span><span class="c-role">Ward 2</span><a class="c-email" href="mailto:mfenton@springfieldcityhall.com">mfenton@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Melvin A. Edwards</span><span class="c-role">Ward 3</span><a class="c-email" href="mailto:melvinspeaks@msn.com">melvinspeaks@msn.com</a></li>
+            <li><span class="c-name">Malo L. Brown</span><span class="c-role">Ward 4</span><a class="c-email" href="mailto:malomiajane@yahoo.com">malomiajane@yahoo.com</a></li>
+            <li><span class="c-name">Lavar W. Click-Bruce</span><span class="c-role">Ward 5</span><a class="c-email" href="mailto:lclick-bruce@springfieldcityhall.com">lclick-bruce@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Victor G. Davila</span><span class="c-role">Ward 6</span><a class="c-email" href="mailto:vdavila@springfieldcityhall.com">vdavila@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Gerry J. Martin</span><span class="c-role">Ward 7</span><a class="c-email" href="mailto:gmartin@springfieldcityhall.com">gmartin@springfieldcityhall.com</a></li>
+            <li><span class="c-name">Zaida Govan</span><span class="c-role">Ward 8</span><a class="c-email" href="mailto:zaida.govan@yahoo.com">zaida.govan@yahoo.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="dir-source">Sources: <a href="https://www.springfield-ma.gov/cos/city-council-members" target="_blank" rel="noopener noreferrer">City of Springfield</a>, <a href="https://malegislature.gov/" target="_blank" rel="noopener noreferrer">Massachusetts Legislature</a>, <a href="https://hampdenda.com/district-attorney-office-locations/" target="_blank" rel="noopener noreferrer">Hampden DA</a>, <a href="https://www.mass.gov/info-details/springfield-regional-justice-center-project" target="_blank" rel="noopener noreferrer">DCAMM</a>. Verified September 2026.</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Share responsibly</span>
+          <h2>Help keep the discussion fact-based.</h2>
+          <p>When sharing this campaign, stick to the court's findings and the figures state officials have put on the record. Link to source reporting and correct inaccuracies when they arise.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>Share the facts</h3><p>Post the court's findings and the savings figures in community forums, neighborhood groups, and local civic conversations.</p></article>
+          <article class="card"><h3>Follow the appeal</h3><p>Track Balise and Patel's appeal and the Attorney General's motion to dismiss as the case proceeds.</p></article>
+          <article class="card"><h3>Support the timeline</h3><p>Ask officials to keep the project moving on schedule so Hampden County isn't left waiting any longer.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Finish the Hampden County Courthouse</h3>
+          <p>A public-information campaign supporting the Liberty Junction deal and a modern courthouse for Hampden County, without further delay.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="/#the-deal">The Deal</a></li>
+            <li><a href="/#documents">Documents</a></li>
+            <li><a href="/#support">Support</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+            <li><a href="/#mold-reports">Mold Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Act</h3>
+          <ul>
+            <li><a href="/petition">Tell officials to finish the job</a></li>
+          </ul>
+          <h3 style="margin-top:22px">Contact</h3>
+          <ul>
+            <li><a href="mailto:info@newcourthousefacts.com">info@newcourthousefacts.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Finish the Hampden County Courthouse. All rights reserved. Reproduction of site text and graphics without permission is prohibited.</div>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = document.getElementById('navLinks');
+    const menuButton = document.getElementById('menuButton');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+
+    (function () {
+      const form = document.getElementById('petitionForm');
+      const errorBox = document.getElementById('petitionError');
+      const submit = document.getElementById('petitionSubmit');
+      const startedAt = Date.now();
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.style.display = 'block';
+      }
+      function showThanks(firstName) {
+        document.getElementById('thanksName').textContent = firstName;
+        document.getElementById('signArea').hidden = true;
+        const thanks = document.getElementById('petitionThanks');
+        thanks.hidden = false;
+        thanks.focus({ preventScroll: true });
+        thanks.closest('.sign-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      window.__petitionShowThanks = showThanks;
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errorBox.style.display = 'none';
+        form.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+        const data = Object.fromEntries(new FormData(form).entries());
+        Object.keys(data).forEach(k => { if (typeof data[k] === 'string') data[k] = data[k].trim(); });
+        const bad = [];
+        if (!data.firstName) bad.push('pFirst');
+        if (!data.lastName) bad.push('pLast');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || '')) bad.push('pEmail');
+        if (!/^\d{5}(-\d{4})?$/.test(data.zip || '')) bad.push('pZip');
+        if (bad.length) {
+          bad.forEach(id => document.getElementById(id).classList.add('field-error'));
+          document.getElementById(bad[0]).focus();
+          showError('Please add your first and last name, a valid email address, and a 5-digit ZIP code.');
+          return;
+        }
+        data.updates = document.getElementById('pUpdates').checked;
+        data.elapsedMs = Date.now() - startedAt;
+        submit.disabled = true;
+        submit.textContent = 'Sending...';
+        try {
+          const res = await fetch('/api/petition', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const out = await res.json().catch(() => ({}));
+          if (res.ok && out.ok) {
+            showThanks(data.firstName);
+          } else {
+            showError(out.error || 'Something went wrong sending your signature. Please try again in a few minutes.');
+          }
+        } catch (err) {
+          showError('We could not reach the server. Please check your connection and try again.');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = 'Sign and send';
+        }
+      });
+
+      document.getElementById('shareButton').addEventListener('click', async () => {
+        const url = 'https://www.newcourthousefacts.com/petition';
+        const btn = document.getElementById('shareButton');
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Build the courthouse. Stop the delay.', url }); } catch (e) {}
+          return;
+        }
+        try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+        catch (e) { btn.textContent = url; }
+        setTimeout(() => { btn.textContent = 'Share this petition'; }, 2400);
+      });
+    })();
+  </script>
+</body>
+</html>

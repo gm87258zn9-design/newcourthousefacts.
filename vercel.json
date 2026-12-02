@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/sign", "destination": "/petition", "permanent": true },
+    { "source": "/take-action", "destination": "/petition", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.(mp4|jpg|jpeg|png)",
